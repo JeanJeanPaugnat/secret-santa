@@ -1,6 +1,7 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { Snowfall } from './components/ui/Snowfall'
 import { useSecretSanta } from './hooks/useSecretSanta'
+import { DrawScreen } from './screens/DrawScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { ParticipantsScreen } from './screens/ParticipantsScreen'
 
@@ -31,8 +32,20 @@ function App() {
             onDraw={() => actions.draw(state.participants)}
           />
         )
-      default:
-        return null
+      case 'draw':
+        // Sécurité : sans tirage, on renvoie vers la saisie des participants.
+        if (!state.assignments) return null
+        return (
+          <DrawScreen
+            participants={state.participants}
+            assignments={state.assignments}
+            revealedIds={state.revealedIds}
+            onRevealed={actions.markRevealed}
+            onRedraw={() => actions.draw(state.participants)}
+            onEditParticipants={actions.editParticipants}
+            onBack={() => actions.navigate('home')}
+          />
+        )
     }
   }
 
