@@ -1,40 +1,47 @@
-import { motion } from 'motion/react'
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
+import { Snowfall } from './components/ui/Snowfall'
+import { useSecretSanta } from './hooks/useSecretSanta'
+import { HomeScreen } from './screens/HomeScreen'
 
 /**
- * Composant racine de l'application.
- * Pour l'instant : écran de vérification de la stack (Tailwind + Motion).
+ * Composant racine : affiche l'écran courant avec une transition animée.
+ * `MotionConfig reducedMotion="user"` respecte le réglage « réduire les animations » du système.
  */
 function App() {
+  const { state, actions } = useSecretSanta()
+
+  function renderScreen() {
+    switch (state.screen) {
+      case 'home':
+        return (
+          <HomeScreen
+            hasSession={state.participants.length > 0}
+            onStart={() => actions.navigate(state.assignments ? 'draw' : 'participants')}
+            onNewGame={actions.newGame}
+          />
+        )
+      default:
+        return null
+    }
+  }
+
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 px-6 text-center md:gap-8 lg:gap-10">
-      <motion.span
-        className="text-6xl md:text-7xl lg:text-8xl"
-        initial={{ scale: 0, rotate: -30 }}
-        animate={{ scale: 1, rotate: 0 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 15 }}
-        aria-hidden="true"
-      >
-        🎁
-      </motion.span>
-
-      <motion.h1
-        className="font-display text-4xl font-bold text-gold-400 md:text-5xl lg:text-6xl"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2, duration: 0.5 }}
-      >
-        Secret Santa
-      </motion.h1>
-
-      <motion.p
-        className="max-w-sm text-frost md:max-w-md md:text-lg"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.4 }}
-      >
-        Projet initialisé avec React, Vite, Tailwind CSS et Motion.
-      </motion.p>
-    </main>
+    <MotionConfig reducedMotion="user">
+      <Snowfall />
+      <div className="relative mx-auto w-full max-w-md px-4 md:max-w-2xl md:px-8 lg:max-w-5xl">
+        <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
+          <motion.div
+            key={state.screen}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -24 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+          >
+            {renderScreen()}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   )
 }
 
