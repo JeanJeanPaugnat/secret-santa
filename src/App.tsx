@@ -2,6 +2,7 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { Snowfall } from './components/ui/Snowfall'
 import { useSecretSanta } from './hooks/useSecretSanta'
 import { HomeScreen } from './screens/HomeScreen'
+import { ParticipantsScreen } from './screens/ParticipantsScreen'
 
 /**
  * Composant racine : affiche l'écran courant avec une transition animée.
@@ -18,6 +19,16 @@ function App() {
             hasSession={state.participants.length > 0}
             onStart={() => actions.navigate(state.assignments ? 'draw' : 'participants')}
             onNewGame={actions.newGame}
+          />
+        )
+      case 'participants':
+        return (
+          <ParticipantsScreen
+            participants={state.participants}
+            onAdd={actions.addParticipant}
+            onRemove={actions.removeParticipant}
+            onBack={() => actions.navigate('home')}
+            onDraw={() => actions.draw(state.participants)}
           />
         )
       default:
