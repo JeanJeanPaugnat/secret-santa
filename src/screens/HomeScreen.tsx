@@ -2,7 +2,7 @@ import { motion, type Variants } from 'motion/react'
 import { useState } from 'react'
 import illustration from '../assets/home/home-illustration.jpg'
 import logo from '../assets/home/logo-secret-santa.svg'
-import { StartButton } from '../components/home/StartButton'
+import { ChunkyButton } from '../components/ui/ChunkyButton'
 import { ConfirmModal } from '../components/ui/ConfirmModal'
 
 const rise: Variants = {
@@ -58,7 +58,9 @@ export function HomeScreen({ hasSession, onStart, onNewGame }: HomeScreenProps) 
           animate="visible"
           className="flex w-full max-w-[299px] flex-col items-center gap-5 md:max-w-[360px]"
         >
-          <StartButton onClick={onStart}>{hasSession ? 'Reprendre' : 'Démarrer'}</StartButton>
+          <ChunkyButton tone="berry" onClick={onStart} className="w-full">
+            {hasSession ? 'Reprendre' : 'Démarrer'}
+          </ChunkyButton>
           {hasSession && (
             <button
               type="button"

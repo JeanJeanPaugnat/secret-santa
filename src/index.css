@@ -34,6 +34,18 @@
   --color-slush-200: #d8dadf;
   --color-slush-400: #a2aabe;
 
+  /* Écran des joueurs (maquette Figma) */
+  --color-dusk-900: #202252;
+  --color-cherry-500: #c52f2a;
+  --color-cherry-800: #8d1f20;
+  --color-leaf-500: #3cc52a;
+  --color-leaf-800: #1f8d23;
+  --color-lagoon-500: #2a7fc5;
+  --color-lagoon-800: #1f428d;
+  --color-avatar-pine: #127327;
+  --color-avatar-plum: #73125e;
+  --color-avatar-sea: #1e599c;
+
   /* Typographie */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Fredoka Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
@@ -42,9 +54,6 @@
   /* Rayons & ombres */
   --radius-card: 1.5rem;
   --shadow-glow: 0 0 40px -8px rgb(255 209 102 / 0.55);
-  /* Bouton « en relief » : liseré de 3px + tranche de 14px sous le bouton */
-  --shadow-berry: 0 0 0 3px var(--color-berry-900), 0 11px 0 3px var(--color-berry-900);
-  --shadow-berry-pressed: 0 0 0 3px var(--color-berry-900), 0 3px 0 3px var(--color-berry-900);
 }
 
 /* Styles de base — mobile first */
