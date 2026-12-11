@@ -1,7 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { Snowfall } from './components/ui/Snowfall'
 import { useSecretSanta } from './hooks/useSecretSanta'
-import { cn } from './lib/cn'
 import { DrawScreen } from './screens/DrawScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { ParticipantsScreen } from './screens/ParticipantsScreen'
@@ -57,10 +56,6 @@ function App() {
         <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
           <motion.div
             key={state.screen}
-            // Accueil et joueurs sont pleine largeur (fonds de la maquette) ; le tirage reste centré.
-            className={cn(
-              state.screen === 'draw' && 'mx-auto w-full max-w-md px-4 md:max-w-2xl md:px-8 lg:max-w-5xl',
-            )}
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -24 }}
