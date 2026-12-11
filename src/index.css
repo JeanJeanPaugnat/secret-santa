@@ -27,13 +27,24 @@
   --color-gold-400: #ffd166;
   --color-gold-500: #f4b942;
 
+  /* Accueil (maquette Figma) */
+  --color-forest-950: #052405;
+  --color-berry-700: #731214;
+  --color-berry-900: #470c0a;
+  --color-slush-200: #d8dadf;
+  --color-slush-400: #a2aabe;
+
   /* Typographie */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Fredoka Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-gummy: 'Sour Gummy Variable', 'Fredoka Variable', ui-sans-serif, system-ui, sans-serif;
 
   /* Rayons & ombres */
   --radius-card: 1.5rem;
   --shadow-glow: 0 0 40px -8px rgb(255 209 102 / 0.55);
+  /* Bouton « en relief » : liseré de 3px + tranche de 14px sous le bouton */
+  --shadow-berry: 0 0 0 3px var(--color-berry-900), 0 11px 0 3px var(--color-berry-900);
+  --shadow-berry-pressed: 0 0 0 3px var(--color-berry-900), 0 3px 0 3px var(--color-berry-900);
 }
 
 /* Styles de base — mobile first */
