@@ -38,12 +38,13 @@ export function ParticipantForm({ participants, onAdd }: ParticipantFormProps) {
   return (
     <form onSubmit={handleSubmit} noValidate>
       <label htmlFor={inputId} className="mb-2 block px-1 text-sm font-medium text-frost">
-        Prénom du participant
+        Prénom du joueur
       </label>
       <div ref={scope} className="flex gap-2">
         <input
           ref={inputRef}
           id={inputId}
+          autoFocus
           value={value}
           onChange={(event) => {
             setValue(event.target.value)
@@ -58,7 +59,7 @@ export function ParticipantForm({ participants, onAdd }: ParticipantFormProps) {
           aria-describedby={error ? errorId : undefined}
           className="min-h-12 min-w-0 flex-1 rounded-full bg-night-950/60 px-5 text-base text-snow ring-1 ring-snow/15 transition-shadow ring-inset placeholder:text-frost/50 focus:ring-2 focus:ring-gold-400 focus:outline-none aria-invalid:ring-2 aria-invalid:ring-santa-400"
         />
-        <Button type="submit" className="min-h-12 shrink-0 px-4 sm:px-6" aria-label="Ajouter le participant">
+        <Button type="submit" className="min-h-12 shrink-0 px-4 sm:px-6" aria-label="Ajouter le joueur">
           <span aria-hidden="true" className="text-xl leading-none">
             +
           </span>

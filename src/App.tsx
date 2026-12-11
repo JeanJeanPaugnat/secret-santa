@@ -57,9 +57,9 @@ function App() {
         <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
           <motion.div
             key={state.screen}
-            // L'accueil est pleine largeur (illustration) ; les autres écrans restent centrés.
+            // Accueil et joueurs sont pleine largeur (fonds de la maquette) ; le tirage reste centré.
             className={cn(
-              state.screen !== 'home' && 'mx-auto w-full max-w-md px-4 md:max-w-2xl md:px-8 lg:max-w-5xl',
+              state.screen === 'draw' && 'mx-auto w-full max-w-md px-4 md:max-w-2xl md:px-8 lg:max-w-5xl',
             )}
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
