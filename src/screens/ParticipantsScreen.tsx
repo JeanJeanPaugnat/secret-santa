@@ -1,11 +1,9 @@
 import { useState } from 'react'
 import arrowLeft from '../assets/participants/icon-arrow-left.svg'
 import plus from '../assets/participants/icon-plus.svg'
-import { ParticipantForm } from '../components/participants/ParticipantForm'
+import { AddPlayerDialog } from '../components/participants/AddPlayerDialog'
 import { ParticipantList } from '../components/participants/ParticipantList'
-import { Button } from '../components/ui/Button'
 import { ChunkyButton } from '../components/ui/ChunkyButton'
-import { Modal } from '../components/ui/Modal'
 import { MIN_PARTICIPANTS } from '../lib/validation'
 import type { Participant } from '../types'
 
@@ -60,16 +58,12 @@ export function ParticipantsScreen({ participants, onAdd, onRemove, onBack, onDr
         </div>
       </div>
 
-      <Modal open={adding} title="Ajouter un joueur" onClose={() => setAdding(false)}>
-        <ParticipantForm participants={participants} onAdd={onAdd} />
-        <p className="mt-4 text-sm text-frost">
-          {participants.length} joueur{participants.length > 1 ? 's' : ''} dans la partie. Ajoutez-en
-          plusieurs à la suite avec la touche Entrée.
-        </p>
-        <Button variant="secondary" fullWidth onClick={() => setAdding(false)} className="mt-6">
-          Terminé
-        </Button>
-      </Modal>
+      <AddPlayerDialog
+        open={adding}
+        participants={participants}
+        onAdd={onAdd}
+        onClose={() => setAdding(false)}
+      />
     </section>
   )
 }

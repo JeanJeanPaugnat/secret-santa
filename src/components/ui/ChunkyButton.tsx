@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes } from 'react'
 import { cn } from '../../lib/cn'
 
 type Tone = 'berry' | 'cherry' | 'leaf' | 'lagoon'
-type Size = 'md' | 'lg'
+type Size = 'md' | 'form' | 'lg'
 
 /** Couleur de la face + couleur de la tranche (`--edge`), reprises de la maquette Figma. */
 const TONES: Record<Tone, string> = {
@@ -22,6 +22,12 @@ const SIZES: Record<Size, string> = {
     'mt-0.5 mb-[9px] h-[47px] rounded-[10px] px-3.5 text-2xl',
     'shadow-[0_0_0_2px_var(--edge),0_7px_0_2px_var(--edge)]',
     'enabled:active:translate-y-[5px] enabled:active:shadow-[0_0_0_2px_var(--edge),0_2px_0_2px_var(--edge)]',
+  ),
+  /** Bouton de formulaire (« Valider ») : face moyenne, tranche épaisse. */
+  form: cn(
+    'mt-[3px] mb-[14px] h-[51px] rounded-[15px] px-6 text-2xl',
+    'shadow-[0_0_0_3px_var(--edge),0_11px_0_3px_var(--edge)]',
+    'enabled:active:translate-y-2 enabled:active:shadow-[0_0_0_3px_var(--edge),0_3px_0_3px_var(--edge)]',
   ),
   lg: cn(
     'mt-[3px] mb-[14px] h-[61px] rounded-[14px] px-6 text-[36px] md:h-[72px] md:text-[42px]',
