@@ -20,13 +20,13 @@ interface HomeScreenProps {
 /**
  * Écran 1 : accueil illustré (maquette Figma « iPhone 17 - 3 »).
  * - Mobile / tablette : illustration plein écran, logo en haut, bouton posé sur la neige en bas.
- * - PC : illustration à gauche, logo + bouton à droite sur fond sapin.
+ * - PC : illustration à gauche, logo + bouton à droite sur fond bleu nuit.
  */
 export function HomeScreen({ hasSession, onStart, onNewGame }: HomeScreenProps) {
   const [confirmNewGame, setConfirmNewGame] = useState(false)
 
   return (
-    <section className="relative isolate min-h-dvh overflow-hidden bg-forest-950 lg:grid lg:grid-cols-2">
+    <section className="relative isolate min-h-dvh overflow-hidden bg-dusk-900 lg:grid lg:grid-cols-2">
       {/* Illustration + dégradé neigeux sous le bouton */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 lg:relative lg:z-auto lg:h-dvh">
         <motion.img

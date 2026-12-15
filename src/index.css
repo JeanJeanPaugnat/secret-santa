@@ -3,15 +3,10 @@
 /*
  * Thème personnalisé (tokens Tailwind v4).
  * Chaque variable déclarée ici génère les utilitaires correspondants :
- * --color-night-900 -> bg-night-900, text-night-900, etc.
+ * --color-dusk-900 -> bg-dusk-900, text-dusk-900, etc.
  */
 @theme {
   /* Palette festive / hivernale */
-  --color-night-950: #06111f;
-  --color-night-900: #0b1d33;
-  --color-night-800: #12294a;
-  --color-night-700: #1c3a66;
-
   --color-snow: #f6f8fc;
   --color-frost: #c9dcf2;
 
@@ -28,7 +23,6 @@
   --color-gold-500: #f4b942;
 
   /* Accueil (maquette Figma) */
-  --color-forest-950: #052405;
   --color-berry-700: #731214;
   --color-berry-900: #470c0a;
   --color-slush-200: #d8dadf;
@@ -66,7 +60,7 @@
   }
 
   body {
-    @apply min-h-dvh bg-night-900 font-sans text-snow antialiased;
+    @apply min-h-dvh bg-dusk-900 font-sans text-snow antialiased;
   }
 
   #root {
