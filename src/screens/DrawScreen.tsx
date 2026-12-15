@@ -5,7 +5,6 @@ import { GiftBox } from '../components/draw/GiftBox'
 import { RecapList } from '../components/draw/RecapList'
 import { RevealDialog } from '../components/draw/RevealDialog'
 import { AnimalAvatar } from '../components/ui/AnimalAvatar'
-import { Button } from '../components/ui/Button'
 import { ChunkyButton } from '../components/ui/ChunkyButton'
 import { ConfirmModal } from '../components/ui/ConfirmModal'
 import { Modal } from '../components/ui/Modal'
@@ -145,9 +144,9 @@ export function DrawScreen({
 
       <Modal open={dialog === 'recap'} title="Récapitulatif du tirage" onClose={closeDialog}>
         <RecapList participants={participants} assignments={assignments} />
-        <Button fullWidth className="mt-6" onClick={closeDialog} autoFocus>
+        <ChunkyButton tone="leaf" size="form" onClick={closeDialog} autoFocus className="mx-[3px] mt-[30px] w-[calc(100%-6px)]">
           Masquer
-        </Button>
+        </ChunkyButton>
       </Modal>
 
       <ConfirmModal

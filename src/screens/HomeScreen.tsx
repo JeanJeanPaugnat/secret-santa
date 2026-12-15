@@ -78,7 +78,6 @@ export function HomeScreen({ hasSession, onStart, onNewGame }: HomeScreenProps) 
         title="Nouvelle partie ?"
         confirmLabel="Effacer"
         tone="danger"
-        variant="sheet"
         onCancel={() => setConfirmNewGame(false)}
         onConfirm={() => {
           setConfirmNewGame(false)
