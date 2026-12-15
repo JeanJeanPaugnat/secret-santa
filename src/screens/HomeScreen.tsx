@@ -58,14 +58,14 @@ export function HomeScreen({ hasSession, onStart, onNewGame }: HomeScreenProps) 
           animate="visible"
           className="flex w-full max-w-[299px] flex-col items-center gap-5 md:max-w-[360px]"
         >
-          <ChunkyButton tone="berry" onClick={onStart} className="w-full">
+          <ChunkyButton tone="cherry" onClick={onStart} className="w-full">
             {hasSession ? 'Reprendre' : 'Démarrer'}
           </ChunkyButton>
           {hasSession && (
             <button
               type="button"
               onClick={() => setConfirmNewGame(true)}
-              className="mt-3 cursor-pointer rounded-full px-4 py-2 font-gummy text-lg font-bold text-berry-900 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-berry-700 lg:text-frost"
+              className="mt-3 cursor-pointer rounded-full px-4 py-2 font-gummy text-base text-cherry-800 underline hover:text-cherry-500 focus-visible:outline-2 focus-visible:outline-cherry-800 lg:text-frost"
             >
               Nouvelle partie
             </button>
