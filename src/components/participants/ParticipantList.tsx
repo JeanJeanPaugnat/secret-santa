@@ -24,7 +24,6 @@ export function ParticipantList({ participants, onRemove }: ParticipantListProps
           exit={{ opacity: 0, scale: 0.95 }}
         >
           <p className="text-2xl font-bold text-white">Aucun joueur pour l'instant…</p>
-          <p className="text-lg text-frost">Appuyez sur « Ajouter un joueur » pour commencer.</p>
         </motion.div>
       ) : (
         <motion.ul
