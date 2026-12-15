@@ -277,7 +277,7 @@ function GiftOpening({ giver, receiver, onDone }: GiftOpeningProps) {
                 animate={{ y: 0, scale: 1, rotate: 0, opacity: 1 }}
                 transition={{ type: 'spring', stiffness: 130, damping: 13, delay: 0.15 }}
               >
-                <AnimalAvatar participant={receiver} className="shadow-[0_0_60px_rgb(255_225_0/0.55)]" />
+                <AnimalAvatar participant={receiver} />
               </motion.div>
               <motion.p
                 className="max-w-full text-[40px] leading-tight text-white md:text-5xl"

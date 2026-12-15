@@ -2,13 +2,11 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import arrowLeft from '../assets/participants/icon-arrow-left.svg'
 import { GiftBox } from '../components/draw/GiftBox'
-import { RecapList } from '../components/draw/RecapList'
+import { RecapScreen } from '../components/draw/RecapScreen'
 import { RevealDialog } from '../components/draw/RevealDialog'
 import { AnimalAvatar } from '../components/ui/AnimalAvatar'
-import { Button } from '../components/ui/Button'
 import { ChunkyButton } from '../components/ui/ChunkyButton'
 import { ConfirmModal } from '../components/ui/ConfirmModal'
-import { Modal } from '../components/ui/Modal'
 import type { Assignments, Participant } from '../types'
 
 /** Modale actuellement ouverte sur cet écran. */
@@ -46,6 +44,11 @@ export function DrawScreen({
   const receiver = current ? (participants.find((participant) => participant.id === assignments[current.id]) ?? null) : null
 
   const closeDialog = () => setDialog(null)
+
+  // Récapitulatif : page à part, le retour ramène à l'écran de fin et à ses boutons.
+  if (dialog === 'recap') {
+    return <RecapScreen participants={participants} assignments={assignments} onBack={closeDialog} />
+  }
 
   return (
     <section className="flex min-h-dvh flex-col bg-dusk-900">
@@ -135,7 +138,6 @@ export function DrawScreen({
         open={dialog === 'recap-warning'}
         title="Êtes-vous sûr ?"
         confirmLabel="Oui, tout afficher"
-        tone="danger"
         onCancel={closeDialog}
         onConfirm={() => setDialog('recap')}
       >
@@ -143,18 +145,10 @@ export function DrawScreen({
         d’oubli.
       </ConfirmModal>
 
-      <Modal open={dialog === 'recap'} title="Récapitulatif du tirage" onClose={closeDialog}>
-        <RecapList participants={participants} assignments={assignments} />
-        <Button fullWidth className="mt-6" onClick={closeDialog} autoFocus>
-          Masquer
-        </Button>
-      </Modal>
-
       <ConfirmModal
         open={dialog === 'redraw'}
         title="Refaire le tirage ?"
         confirmLabel="Nouveau tirage"
-        tone="danger"
         onCancel={closeDialog}
         onConfirm={() => {
           closeDialog()
@@ -168,7 +162,6 @@ export function DrawScreen({
         open={dialog === 'edit'}
         title="Modifier les joueurs ?"
         confirmLabel="Modifier la liste"
-        tone="danger"
         onCancel={closeDialog}
         onConfirm={() => {
           closeDialog()

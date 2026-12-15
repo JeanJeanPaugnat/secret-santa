@@ -1,5 +1,4 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
-import { Snowfall } from './components/ui/Snowfall'
 import { useSecretSanta } from './hooks/useSecretSanta'
 import { DrawScreen } from './screens/DrawScreen'
 import { HomeScreen } from './screens/HomeScreen'
@@ -51,7 +50,6 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <Snowfall />
       <div className="relative">
         <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
           <motion.div
