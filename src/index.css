@@ -46,6 +46,8 @@
   --color-avatar-plum: #73125e;
   --color-avatar-sea: #1e599c;
   --color-ink: #353535;
+  --color-ink-soft: #676767;
+  --color-ink-mute: #8f8f8f;
 
   /* Typographie */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;

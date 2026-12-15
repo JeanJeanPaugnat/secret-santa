@@ -6,18 +6,35 @@ import { cn } from '../../lib/cn'
 /**
  * `night` : panneau sombre (écrans historiques).
  * `card` : carte blanche de la maquette Figma, sur un voile flouté.
+ * `sheet` : feuille blanche de la maquette Figma, ancrée en bas sur mobile, centrée dès la tablette.
  */
-type Variant = 'night' | 'card'
+type Variant = 'night' | 'card' | 'sheet'
 
 const OVERLAY: Record<Variant, string> = {
   night: 'items-end bg-night-950/80 p-3 backdrop-blur-sm md:items-center md:p-6',
   card: 'items-center bg-black/37 p-6 backdrop-blur-[6px]',
+  sheet: 'items-end bg-black/37 backdrop-blur-[6px] md:items-center md:p-6',
 }
 
 const PANEL: Record<Variant, string> = {
   night:
     'max-w-md rounded-card bg-night-800 p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl ring-1 ring-snow/10 md:max-w-lg md:p-8',
   card: 'max-w-[354px] rounded-[29px] bg-white p-[30px] text-ink shadow-2xl md:max-w-[420px] md:p-10',
+  sheet:
+    'rounded-t-[25px] bg-white px-[26px] pt-[31px] pb-[max(31px,env(safe-area-inset-bottom))] text-ink shadow-2xl md:max-w-[440px] md:rounded-[25px] md:p-10',
+}
+
+const TITLE: Record<Variant, string> = {
+  night: 'font-display text-2xl font-bold md:text-3xl',
+  card: 'font-display text-2xl font-bold md:text-3xl',
+  sheet: 'font-gummy text-[32px] leading-tight font-extrabold',
+}
+
+/** Espace entre le titre et le contenu. */
+const BODY: Record<Variant, string> = {
+  night: 'mt-4',
+  card: 'mt-4',
+  sheet: 'mt-[13px]',
 }
 
 interface ModalProps {
@@ -77,10 +94,10 @@ export function Modal({ open, onClose, title, children, variant = 'night', hideT
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             onClick={(event) => event.stopPropagation()}
           >
-            <h2 id={titleId} className={cn('font-display text-2xl font-bold md:text-3xl', hideTitle && 'sr-only')}>
+            <h2 id={titleId} className={cn(TITLE[variant], hideTitle && 'sr-only')}>
               {title}
             </h2>
-            <div className={cn(!hideTitle && 'mt-4')}>{children}</div>
+            <div className={cn(!hideTitle && BODY[variant])}>{children}</div>
           </motion.div>
         </motion.div>
       )}
