@@ -1,28 +1,13 @@
 import { motion, type Variants } from 'motion/react'
 import { useState } from 'react'
-import { Button } from '../components/ui/Button'
+import illustration from '../assets/home/home-illustration.jpg'
+import logo from '../assets/home/logo-secret-santa.svg'
+import { ChunkyButton } from '../components/ui/ChunkyButton'
 import { ConfirmModal } from '../components/ui/ConfirmModal'
 
-const STEPS = [
-  { emoji: '✍️', title: 'Ajoutez', text: 'les prénoms de tous les participants.' },
-  { emoji: '🎲', title: 'Tirez au sort', text: 'personne ne peut se piocher lui-même.' },
-  { emoji: '🤫', title: 'Révélez', text: "chacun son tour, en se passant l'appareil." },
-]
-
-/** Orchestration de l'animation d'entrée : les enfants apparaissent en cascade. */
-const container: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } },
-}
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 200, damping: 20 } },
-}
-
-const word: Variants = {
-  hidden: { opacity: 0, y: 40, rotate: -6 },
-  visible: { opacity: 1, y: 0, rotate: 0, transition: { type: 'spring', stiffness: 220, damping: 14 } },
+const rise: Variants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 180, damping: 18, delay: 0.35 } },
 }
 
 interface HomeScreenProps {
@@ -32,79 +17,61 @@ interface HomeScreenProps {
   onNewGame: () => void
 }
 
-/** Écran 1 : présentation du concept et accès à la configuration. */
+/**
+ * Écran 1 : accueil illustré (maquette Figma « iPhone 17 - 3 »).
+ * - Mobile / tablette : illustration plein écran, logo en haut, bouton posé sur la neige en bas.
+ * - PC : illustration à gauche, logo + bouton à droite sur fond sapin.
+ */
 export function HomeScreen({ hasSession, onStart, onNewGame }: HomeScreenProps) {
   const [confirmNewGame, setConfirmNewGame] = useState(false)
 
   return (
-    <motion.section
-      className="flex min-h-dvh flex-col items-center justify-center gap-8 py-12 text-center md:gap-10 lg:gap-12"
-      variants={container}
-      initial="hidden"
-      animate="visible"
-    >
-      {/* Cadeau qui tombe puis flotte doucement */}
-      <motion.div
-        aria-hidden="true"
-        className="text-7xl drop-shadow-[0_0_30px_rgb(255_209_102/0.45)] md:text-8xl lg:text-9xl"
-        initial={{ y: -200, rotate: -25, opacity: 0 }}
-        animate={{ y: 0, rotate: 0, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 120, damping: 9 }}
-      >
-        <motion.span
-          className="inline-block"
-          animate={{ y: [0, -12, 0], rotate: [0, 4, -4, 0] }}
-          transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }}
-        >
-          🎁
-        </motion.span>
-      </motion.div>
-
-      <div>
-        <h1 className="flex flex-col font-display text-6xl leading-none font-bold sm:flex-row sm:gap-4 md:text-7xl lg:text-8xl">
-          <motion.span variants={word} className="text-snow">
-            Secret
-          </motion.span>
-          <motion.span variants={word} className="text-santa-400">
-            Santa
-          </motion.span>
-        </h1>
-        <motion.p variants={item} className="mx-auto mt-4 max-w-xs text-lg text-frost md:max-w-md md:text-xl">
-          Le tirage au sort des cadeaux, sur un seul téléphone, sans aucun spoiler.
-        </motion.p>
+    <section className="relative isolate min-h-dvh overflow-hidden bg-forest-950 lg:grid lg:grid-cols-2">
+      {/* Illustration + dégradé neigeux sous le bouton */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 lg:relative lg:z-auto lg:h-dvh">
+        <motion.img
+          src={illustration}
+          alt=""
+          // Mobile : cadrage de la maquette (image à ~119 % de large, décalée vers le haut).
+          // Tablette / PC : l'image couvre son conteneur.
+          className="-mt-[30.6%] -ml-[9.7%] block w-[119.4%] max-w-none md:m-0 md:size-full md:max-w-full md:object-cover md:object-[50%_75%] lg:object-[50%_60%]"
+          initial={{ scale: 1.08 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.6, ease: 'easeOut' }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-[35%] md:h-[26%] bg-linear-to-t from-slush-400 from-40% via-slush-200 via-65% to-transparent to-82% lg:hidden" />
       </div>
 
-      {/* Les 3 étapes : en colonne sur mobile, en ligne à partir de la tablette */}
-      <motion.ol variants={container} className="grid w-full gap-3 md:grid-cols-3 md:gap-4">
-        {STEPS.map((step, index) => (
-          <motion.li
-            key={step.title}
-            variants={item}
-            className="flex items-center gap-4 rounded-card bg-snow/5 p-4 text-left ring-1 ring-snow/10 backdrop-blur-sm md:flex-col md:p-6 md:text-center"
-          >
-            <span aria-hidden="true" className="text-3xl md:text-4xl">
-              {step.emoji}
-            </span>
-            <p>
-              <span className="block font-display text-lg font-semibold text-gold-400">
-                {index + 1}. {step.title}
-              </span>
-              <span className="text-frost">{step.text}</span>
-            </p>
-          </motion.li>
-        ))}
-      </motion.ol>
+      <div className="flex min-h-dvh flex-col items-center justify-between px-6 pt-5 pb-[max(3.75rem,env(safe-area-inset-bottom))] md:pt-14 md:pb-20 lg:justify-center lg:gap-20 lg:px-12">
+        <motion.h1
+          initial={{ opacity: 0, y: -60, scale: 0.8 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 160, damping: 12 }}
+          className="w-[86%] max-w-[345px] md:max-w-[460px] lg:w-full lg:max-w-[520px]"
+        >
+          <img src={logo} alt="Secret Santa" width={345} height={160} className="h-auto w-full" />
+        </motion.h1>
 
-      <motion.div variants={item} className="flex w-full flex-col items-center gap-3 sm:w-auto">
-        <Button size="lg" onClick={onStart} className="w-full shadow-glow sm:w-auto sm:min-w-64">
-          {hasSession ? 'Reprendre la partie' : 'Organiser un tirage'}
-        </Button>
-        {hasSession && (
-          <Button variant="ghost" onClick={() => setConfirmNewGame(true)}>
-            Nouvelle partie
-          </Button>
-        )}
-      </motion.div>
+        <motion.div
+          variants={rise}
+          initial="hidden"
+          animate="visible"
+          className="flex w-full max-w-[299px] flex-col items-center gap-5 md:max-w-[360px]"
+        >
+          <ChunkyButton tone="cherry" onClick={onStart} className="w-full">
+            {hasSession ? 'Reprendre' : 'Démarrer'}
+          </ChunkyButton>
+          {hasSession && (
+            <button
+              type="button"
+              onClick={() => setConfirmNewGame(true)}
+              className="mt-3 cursor-pointer rounded-full px-4 py-2 font-gummy text-base text-cherry-800 underline hover:text-cherry-500 focus-visible:outline-2 focus-visible:outline-cherry-800 lg:text-frost"
+            >
+              Nouvelle partie
+            </button>
+          )}
+        </motion.div>
+      </div>
 
       <ConfirmModal
         open={confirmNewGame}
@@ -119,6 +86,6 @@ export function HomeScreen({ hasSession, onStart, onNewGame }: HomeScreenProps) 
       >
         La liste des participants et le tirage en cours seront supprimés.
       </ConfirmModal>
-    </motion.section>
+    </section>
   )
 }

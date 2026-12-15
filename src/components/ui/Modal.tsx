@@ -1,12 +1,33 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useId, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { cn } from '../../lib/cn'
+
+/**
+ * `night` : panneau sombre (écrans historiques).
+ * `card` : carte blanche de la maquette Figma, sur un voile flouté.
+ */
+type Variant = 'night' | 'card'
+
+const OVERLAY: Record<Variant, string> = {
+  night: 'items-end bg-night-950/80 p-3 backdrop-blur-sm md:items-center md:p-6',
+  card: 'items-center bg-black/37 p-6 backdrop-blur-[6px]',
+}
+
+const PANEL: Record<Variant, string> = {
+  night:
+    'max-w-md rounded-card bg-night-800 p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl ring-1 ring-snow/10 md:max-w-lg md:p-8',
+  card: 'max-w-[354px] rounded-[29px] bg-white p-[30px] text-ink shadow-2xl md:max-w-[420px] md:p-10',
+}
 
 interface ModalProps {
   open: boolean
   onClose: () => void
   title: string
   children: ReactNode
+  variant?: Variant
+  /** Titre lu par les lecteurs d'écran mais non affiché (la maquette n'en montre pas). */
+  hideTitle?: boolean
 }
 
 /**
@@ -14,7 +35,7 @@ interface ModalProps {
  * Mobile : panneau ancré en bas de l'écran (plus facile à atteindre au pouce).
  * Tablette / PC : centrée.
  */
-export function Modal({ open, onClose, title, children }: ModalProps) {
+export function Modal({ open, onClose, title, children, variant = 'night', hideTitle = false }: ModalProps) {
   const titleId = useId()
 
   // Fermeture avec la touche Échap + blocage du scroll de la page.
@@ -39,7 +60,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
       {open && (
         <motion.div
           key="modal"
-          className="fixed inset-0 z-50 flex items-end justify-center bg-night-950/80 p-3 backdrop-blur-sm md:items-center md:p-6"
+          className={cn('fixed inset-0 z-50 flex justify-center', OVERLAY[variant])}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -49,17 +70,17 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-card bg-night-800 p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl ring-1 ring-snow/10 md:max-w-lg md:p-8"
+            className={cn('max-h-[85dvh] w-full overflow-y-auto', PANEL[variant])}
             initial={{ y: 80, opacity: 0, scale: 0.96 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 80, opacity: 0, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             onClick={(event) => event.stopPropagation()}
           >
-            <h2 id={titleId} className="font-display text-2xl font-bold md:text-3xl">
+            <h2 id={titleId} className={cn('font-display text-2xl font-bold md:text-3xl', hideTitle && 'sr-only')}>
               {title}
             </h2>
-            <div className="mt-4">{children}</div>
+            <div className={cn(!hideTitle && 'mt-4')}>{children}</div>
           </motion.div>
         </motion.div>
       )}

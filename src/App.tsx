@@ -52,7 +52,7 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <Snowfall />
-      <div className="relative mx-auto w-full max-w-md px-4 md:max-w-2xl md:px-8 lg:max-w-5xl">
+      <div className="relative">
         <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
           <motion.div
             key={state.screen}

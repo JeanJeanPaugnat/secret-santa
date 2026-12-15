@@ -1,8 +1,9 @@
-import { motion } from 'motion/react'
-import { ParticipantForm } from '../components/participants/ParticipantForm'
+import { useState } from 'react'
+import arrowLeft from '../assets/participants/icon-arrow-left.svg'
+import plus from '../assets/participants/icon-plus.svg'
+import { AddPlayerDialog } from '../components/participants/AddPlayerDialog'
 import { ParticipantList } from '../components/participants/ParticipantList'
-import { Button } from '../components/ui/Button'
-import { ScreenHeader } from '../components/ui/ScreenHeader'
+import { ChunkyButton } from '../components/ui/ChunkyButton'
 import { MIN_PARTICIPANTS } from '../lib/validation'
 import type { Participant } from '../types'
 
@@ -14,52 +15,55 @@ interface ParticipantsScreenProps {
   onDraw: () => void
 }
 
-/** Écran 2 : saisie des participants. */
+/**
+ * Écran 2 : ajout des joueurs (maquette Figma « iPhone 17 - 7 »).
+ * Mobile : boutons pleine largeur, bouton de tirage collé en bas (sous le pouce).
+ * Tablette / PC : contenu centré, grille plus large, boutons à largeur fixe.
+ */
 export function ParticipantsScreen({ participants, onAdd, onRemove, onBack, onDraw }: ParticipantsScreenProps) {
+  const [adding, setAdding] = useState(false)
   const missing = Math.max(0, MIN_PARTICIPANTS - participants.length)
   const canDraw = missing === 0
 
   return (
-    <section className="flex min-h-dvh flex-col">
-      <ScreenHeader
-        title="Les participants"
-        subtitle={`Ajoutez au moins ${MIN_PARTICIPANTS} prénoms.`}
-        onBack={onBack}
-      />
+    <section className="flex min-h-dvh flex-col bg-dusk-900">
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col px-[29px] md:max-w-2xl md:px-10 lg:max-w-5xl">
+        <header className="flex items-start gap-[25px] pt-[31px] pb-[55px] md:gap-6 md:pt-12 md:pb-14">
+          <ChunkyButton tone="lagoon" size="md" onClick={onBack} aria-label="Retour" className="w-[49px] shrink-0 px-0">
+            <img src={arrowLeft} alt="" width={25} height={25} />
+          </ChunkyButton>
+          <ChunkyButton
+            tone="leaf"
+            size="md"
+            onClick={() => setAdding(true)}
+            className="min-w-0 flex-1 justify-between md:flex-none md:gap-6 md:px-6"
+          >
+            <img src={plus} alt="" width={25} height={25} />
+            <span className="truncate">Ajouter un joueur</span>
+          </ChunkyButton>
+        </header>
 
-      <div className="flex-1 space-y-6 pb-6">
-        <ParticipantForm participants={participants} onAdd={onAdd} />
-
-        <div>
-          <div className="mb-3 flex items-center justify-between px-1">
-            <h2 className="font-display text-xl font-semibold">Qui participe ?</h2>
-            {/* Compteur animé : le badge « rebondit » à chaque changement */}
-            <motion.span
-              key={participants.length}
-              initial={{ scale: 1.4 }}
-              animate={{ scale: 1 }}
-              transition={{ type: 'spring', stiffness: 500, damping: 15 }}
-              className="rounded-full bg-gold-400 px-3 py-0.5 font-display font-bold text-night-900"
-              aria-label={`${participants.length} participant${participants.length > 1 ? 's' : ''}`}
-            >
-              {participants.length}
-            </motion.span>
-          </div>
+        <div className="flex-1 px-3.5 pb-8 md:px-0">
           <ParticipantList participants={participants} onRemove={onRemove} />
+        </div>
+
+        {/* Mobile : bouton collé en bas de l'écran. Tablette / PC : dans le flux, centré. */}
+        <div className="sticky bottom-0 -mx-[29px] bg-linear-to-t from-dusk-900 from-70% to-transparent px-[41px] pt-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:static md:mx-auto md:w-full md:max-w-sm md:bg-none md:px-0 md:pb-14">
+          <p aria-live="polite" className="mb-3 min-h-6 text-center font-gummy text-lg text-frost">
+            {canDraw ? '' : `Encore ${missing} joueur${missing > 1 ? 's' : ''} pour lancer le tirage.`}
+          </p>
+          <ChunkyButton tone="cherry" disabled={!canDraw} onClick={onDraw} className="w-full">
+            Tirage au sort
+          </ChunkyButton>
         </div>
       </div>
 
-      {/* Mobile : bouton collé en bas de l'écran. Tablette / PC : dans le flux. */}
-      <div className="sticky bottom-0 -mx-4 bg-linear-to-t from-night-900 from-60% to-transparent px-4 pt-8 pb-[max(1rem,env(safe-area-inset-bottom))] md:static md:mx-0 md:bg-none md:px-0 md:pb-10">
-        <Button size="lg" fullWidth disabled={!canDraw} onClick={onDraw} className="md:mx-auto md:flex md:w-auto md:min-w-72">
-          🎲 Lancer le tirage
-        </Button>
-        <p aria-live="polite" className="mt-2 text-center text-sm text-frost">
-          {canDraw
-            ? 'Tout le monde est là ? C’est parti !'
-            : `Encore ${missing} participant${missing > 1 ? 's' : ''} pour lancer le tirage.`}
-        </p>
-      </div>
+      <AddPlayerDialog
+        open={adding}
+        participants={participants}
+        onAdd={onAdd}
+        onClose={() => setAdding(false)}
+      />
     </section>
   )
 }

@@ -1,13 +1,14 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
+import arrowLeft from '../assets/participants/icon-arrow-left.svg'
+import { GiftBox } from '../components/draw/GiftBox'
 import { RecapList } from '../components/draw/RecapList'
 import { RevealDialog } from '../components/draw/RevealDialog'
-import { Avatar } from '../components/ui/Avatar'
+import { AnimalAvatar } from '../components/ui/AnimalAvatar'
 import { Button } from '../components/ui/Button'
+import { ChunkyButton } from '../components/ui/ChunkyButton'
 import { ConfirmModal } from '../components/ui/ConfirmModal'
 import { Modal } from '../components/ui/Modal'
-import { ScreenHeader } from '../components/ui/ScreenHeader'
-import { cn } from '../lib/cn'
 import type { Assignments, Participant } from '../types'
 
 /** Modale actuellement ouverte sur cet écran. */
@@ -23,7 +24,12 @@ interface DrawScreenProps {
   onBack: () => void
 }
 
-/** Écran 3 : révélation du tirage, participant par participant (mode Pass & Play). */
+/**
+ * Écran 3 : tirage en mode Pass & Play (maquette Figma « iPhone 17 - 8 »).
+ * Les joueurs passent chacun leur tour, dans l'ordre de la liste : l'écran affiche le prochain
+ * joueur qui n'a pas encore découvert son destinataire, il appuie sur « Ouvrir ».
+ * Une fois tout le monde passé, l'écran de fin donne accès aux actions de l'organisateur.
+ */
 export function DrawScreen({
   participants,
   assignments,
@@ -33,146 +39,95 @@ export function DrawScreen({
   onEditParticipants,
   onBack,
 }: DrawScreenProps) {
-  const [activeId, setActiveId] = useState<string | null>(null)
+  const [opening, setOpening] = useState(false)
   const [dialog, setDialog] = useState<Dialog>(null)
 
-  const revealedCount = revealedIds.length
-  const total = participants.length
-  const allRevealed = revealedCount === total
-
-  const giver = participants.find((participant) => participant.id === activeId) ?? null
-  const receiver = giver ? (participants.find((participant) => participant.id === assignments[giver.id]) ?? null) : null
+  const current = participants.find((participant) => !revealedIds.includes(participant.id)) ?? null
+  const receiver = current ? (participants.find((participant) => participant.id === assignments[current.id]) ?? null) : null
 
   const closeDialog = () => setDialog(null)
 
   return (
-    <section className="flex min-h-dvh flex-col pb-10">
-      <ScreenHeader
-        title="À qui le tour ?"
-        subtitle="Passe l’appareil à chacun : touche ton prénom pour découvrir à qui tu offres un cadeau."
-        onBack={onBack}
-      />
+    <section className="flex min-h-dvh flex-col bg-dusk-900">
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col px-[29px] md:max-w-2xl md:px-10 lg:max-w-5xl">
+        <header className="pt-[31px] md:pt-12">
+          <ChunkyButton tone="lagoon" size="md" onClick={onBack} aria-label="Retour à l’accueil" className="w-[49px] px-0">
+            <img src={arrowLeft} alt="" width={25} height={25} />
+          </ChunkyButton>
+        </header>
 
-      {/* Progression */}
-      <div className="mb-6">
-        <div className="mb-2 flex justify-between text-sm text-frost">
-          <span>Progression</span>
-          <span>
-            {revealedCount} / {total}
-          </span>
-        </div>
-        <div
-          className="h-2 overflow-hidden rounded-full bg-snow/10"
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-valuenow={revealedCount}
-          aria-label="Participants ayant découvert leur tirage"
-        >
-          <motion.div
-            className="h-full rounded-full bg-linear-to-r from-pine-500 to-gold-400"
-            initial={false}
-            animate={{ width: `${(revealedCount / total) * 100}%` }}
-            transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-          />
-        </div>
-      </div>
-
-      <AnimatePresence>
-        {allRevealed && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, height: 0 }}
-            animate={{ opacity: 1, scale: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-            className="overflow-hidden"
-          >
-            <div className="mb-6 rounded-card bg-pine-500/15 p-5 text-center ring-1 ring-pine-400/40">
-              <motion.p
-                aria-hidden="true"
-                className="text-4xl"
-                animate={{ rotate: [0, -12, 12, 0], scale: [1, 1.2, 1] }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-              >
-                🎉
-              </motion.p>
-              <p className="mt-2 font-display text-xl font-semibold">Tout le monde connaît son destinataire !</p>
-              <p className="text-frost">Joyeuses fêtes et bons cadeaux 🎄</p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Grille des prénoms : 2 colonnes (mobile) → 3 (tablette) → 4 (PC) */}
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
-        {participants.map((participant, index) => {
-          const done = revealedIds.includes(participant.id)
-          return (
-            <motion.li
-              key={participant.id}
-              initial={{ opacity: 0, y: 24, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ delay: index * 0.06, type: 'spring', stiffness: 250, damping: 20 }}
+        <AnimatePresence mode="wait">
+          {current ? (
+            <motion.div
+              // Nouvelle clé à chaque joueur : l'écran se rejoue quand on passe l'appareil.
+              key={current.id}
+              className="flex flex-1 flex-col lg:grid lg:grid-cols-2 lg:items-center lg:gap-12"
+              initial={{ opacity: 0, x: 60 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -60 }}
+              transition={{ type: 'spring', stiffness: 220, damping: 26 }}
             >
-              <motion.button
-                type="button"
-                disabled={done}
-                onClick={() => setActiveId(participant.id)}
-                whileHover={done ? undefined : { y: -4 }}
-                whileTap={done ? undefined : { scale: 0.95 }}
-                aria-label={done ? `${participant.name} a déjà découvert son tirage` : `Découvrir le tirage de ${participant.name}`}
-                className={cn(
-                  'flex w-full flex-col items-center gap-2 rounded-card p-4 ring-1 transition-colors md:p-6',
-                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400',
-                  done
-                    ? 'cursor-default bg-pine-500/10 ring-pine-400/30'
-                    : 'cursor-pointer bg-snow/5 ring-snow/15 hover:bg-snow/10 hover:ring-gold-400/60',
-                )}
-              >
-                <span className="relative">
-                  <Avatar name={participant.name} size="lg" />
-                  {done && (
-                    <motion.span
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ type: 'spring', stiffness: 500, damping: 15 }}
-                      className="absolute -right-1 -bottom-1 grid size-6 place-items-center rounded-full bg-pine-500 text-xs ring-2 ring-night-900"
-                      aria-hidden="true"
-                    >
-                      ✓
-                    </motion.span>
-                  )}
-                </span>
-                <span className="w-full truncate font-display text-lg font-semibold">{participant.name}</span>
-                <span className={cn('text-xs', done ? 'text-pine-400' : 'text-frost')}>
-                  {done ? 'Déjà découvert' : 'Toucher pour voir'}
-                </span>
-              </motion.button>
-            </motion.li>
-          )
-        })}
-      </ul>
+              {/* Joueur dont c'est le tour */}
+              {/* Mobile / tablette : posé juste au-dessus du cadeau, comme sur la maquette. PC : centré. */}
+              <div className="flex flex-1 flex-col items-center justify-end gap-1 pt-6 pb-[18px] lg:flex-none lg:justify-center lg:py-6">
+                <p className="sr-only">C’est au tour de</p>
+                <motion.div
+                  className="w-[min(246px,30dvh)] md:w-[min(300px,30dvh)] lg:w-[min(320px,45dvh)]"
+                  initial={{ scale: 0.6, rotate: -10 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.1 }}
+                >
+                  <AnimalAvatar participant={current} />
+                </motion.div>
+                <h1 className="max-w-full truncate text-center font-gummy text-[40px] text-white md:text-5xl">
+                  {current.name}
+                </h1>
+              </div>
 
-      {/* Actions organisateur */}
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
-        <Button variant="secondary" onClick={() => setDialog('recap-warning')}>
-          👀 Voir le récapitulatif complet
-        </Button>
-        <Button variant="ghost" onClick={() => setDialog('redraw')}>
-          🎲 Refaire le tirage
-        </Button>
-        <Button variant="ghost" onClick={() => setDialog('edit')}>
-          ✏️ Modifier les participants
-        </Button>
+              {/* Cadeau + bouton « Ouvrir » posé dessus */}
+              <div className="relative -mx-[29px] flex justify-center pb-3 md:mx-0 lg:pb-0">
+                <GiftBox className="w-[min(336px,40dvh)] md:w-[min(400px,40dvh)] lg:w-[min(420px,60dvh)]" />
+                <div className="absolute inset-x-0 bottom-[33px] px-[41px] md:mx-auto md:max-w-sm md:px-0 lg:bottom-[5%]">
+                  <ChunkyButton tone="cherry" onClick={() => setOpening(true)} className="w-full">
+                    Ouvrir
+                  </ChunkyButton>
+                </div>
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="done"
+              className="flex flex-1 flex-col items-center justify-center gap-8 py-10 text-center"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ type: 'spring', stiffness: 200, damping: 20 }}
+            >
+              <div className="font-gummy">
+                <h1 className="text-[40px] leading-tight font-extrabold text-white md:text-5xl">Tout le monde a ouvert son cadeau !</h1>
+                <p className="mt-3 text-xl text-frost">Joyeuses fêtes et bons cadeaux.</p>
+              </div>
+              <div className="flex w-full max-w-sm flex-col gap-2 px-[3px]">
+                <ChunkyButton tone="leaf" size="form" onClick={() => setDialog('recap-warning')}>
+                  Voir le récapitulatif
+                </ChunkyButton>
+                <ChunkyButton tone="lagoon" size="form" onClick={() => setDialog('redraw')}>
+                  Refaire le tirage
+                </ChunkyButton>
+                <ChunkyButton tone="berry" size="form" onClick={() => setDialog('edit')}>
+                  Modifier les joueurs
+                </ChunkyButton>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       <RevealDialog
-        giver={giver}
-        receiver={receiver}
-        onCancel={() => setActiveId(null)}
+        giver={opening ? current : null}
+        receiver={opening ? receiver : null}
         onDone={() => {
-          if (giver) onRevealed(giver.id)
-          setActiveId(null)
+          if (current) onRevealed(current.id)
+          setOpening(false)
         }}
       />
 
@@ -206,12 +161,12 @@ export function DrawScreen({
           onRedraw()
         }}
       >
-        Le tirage actuel sera remplacé : ceux qui ont déjà découvert leur destinataire devront recommencer.
+        Le tirage actuel sera remplacé : tout le monde devra découvrir son nouveau destinataire.
       </ConfirmModal>
 
       <ConfirmModal
         open={dialog === 'edit'}
-        title="Modifier les participants ?"
+        title="Modifier les joueurs ?"
         confirmLabel="Modifier la liste"
         tone="danger"
         onCancel={closeDialog}

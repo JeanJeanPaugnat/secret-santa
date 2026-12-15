@@ -2,6 +2,8 @@
 export interface Participant {
   id: string
   name: string
+  /** Index de l'avatar animal (voir `lib/animals.ts`). Absent dans les anciennes sessions. */
+  animal?: number
 }
 
 /**

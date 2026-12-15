@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useReducer } from 'react'
+import { pickAnimal } from '../lib/animals'
 import { drawAssignments } from '../lib/draw'
 import { createId } from '../lib/id'
 import { loadState, saveState } from '../lib/storage'
@@ -14,7 +15,7 @@ const initialState: AppState = {
 
 type Action =
   | { type: 'navigate'; screen: Screen }
-  | { type: 'add'; participant: Participant }
+  | { type: 'add'; participant: Omit<Participant, 'animal'> }
   | { type: 'remove'; id: string }
   | { type: 'drawn'; assignments: Assignments }
   | { type: 'revealed'; id: string }
@@ -34,7 +35,8 @@ function reducer(state: AppState, action: Action): AppState {
     case 'add':
       return {
         ...state,
-        participants: [...state.participants, action.participant],
+        // L'animal est choisi ici (déterministe) pour varier les avatars de la partie.
+        participants: [...state.participants, { ...action.participant, animal: pickAnimal(state.participants) }],
         assignments: null,
         revealedIds: [],
       }
