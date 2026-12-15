@@ -2,12 +2,11 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import arrowLeft from '../assets/participants/icon-arrow-left.svg'
 import { GiftBox } from '../components/draw/GiftBox'
-import { RecapList } from '../components/draw/RecapList'
+import { RecapScreen } from '../components/draw/RecapScreen'
 import { RevealDialog } from '../components/draw/RevealDialog'
 import { AnimalAvatar } from '../components/ui/AnimalAvatar'
 import { ChunkyButton } from '../components/ui/ChunkyButton'
 import { ConfirmModal } from '../components/ui/ConfirmModal'
-import { Modal } from '../components/ui/Modal'
 import type { Assignments, Participant } from '../types'
 
 /** Modale actuellement ouverte sur cet écran. */
@@ -45,6 +44,11 @@ export function DrawScreen({
   const receiver = current ? (participants.find((participant) => participant.id === assignments[current.id]) ?? null) : null
 
   const closeDialog = () => setDialog(null)
+
+  // Récapitulatif : page à part, le retour ramène à l'écran de fin et à ses boutons.
+  if (dialog === 'recap') {
+    return <RecapScreen participants={participants} assignments={assignments} onBack={closeDialog} />
+  }
 
   return (
     <section className="flex min-h-dvh flex-col bg-dusk-900">
@@ -141,13 +145,6 @@ export function DrawScreen({
         ⚠️ Attention aux spoilers ! Toutes les combinaisons vont s’afficher. À réserver à l’organisateur en cas
         d’oubli.
       </ConfirmModal>
-
-      <Modal open={dialog === 'recap'} title="Récapitulatif du tirage" onClose={closeDialog}>
-        <RecapList participants={participants} assignments={assignments} />
-        <ChunkyButton tone="leaf" size="form" onClick={closeDialog} autoFocus className="mx-[3px] mt-[30px] w-[calc(100%-6px)]">
-          Masquer
-        </ChunkyButton>
-      </Modal>
 
       <ConfirmModal
         open={dialog === 'redraw'}
