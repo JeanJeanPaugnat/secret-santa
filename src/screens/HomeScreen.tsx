@@ -76,8 +76,9 @@ export function HomeScreen({ hasSession, onStart, onNewGame }: HomeScreenProps) 
       <ConfirmModal
         open={confirmNewGame}
         title="Nouvelle partie ?"
-        confirmLabel="Tout effacer"
+        confirmLabel="Effacer"
         tone="danger"
+        variant="sheet"
         onCancel={() => setConfirmNewGame(false)}
         onConfirm={() => {
           setConfirmNewGame(false)

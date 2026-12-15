@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react'
-import creamSheet from '../../assets/draw/gifts.png'
 import redSheet from '../../assets/draw/gifts-red.png'
 import { cn } from '../../lib/cn'
 
@@ -8,7 +7,6 @@ import { cn } from '../../lib/cn'
  * reprises des cadrages de la maquette Figma : ratio du cadre, taille et position du fond.
  */
 const CROPS = {
-  'cream-closed': { sheet: creamSheet, aspect: '336 / 337', size: '293.88% 219.29%', position: '14.9% 54.5%' },
   'red-closed': { sheet: redSheet, aspect: '379 / 378', size: '290.19% 218.44%', position: '14.8% 53.7%' },
   'red-open': { sheet: redSheet, aspect: '595 / 498', size: '196.26% 175.91%', position: '88.6% 54.7%' },
 } as const

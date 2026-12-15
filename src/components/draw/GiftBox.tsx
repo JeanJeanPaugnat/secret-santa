@@ -20,7 +20,7 @@ export function GiftBox({ className }: GiftBoxProps) {
         rotate: { duration: 1.2, repeat: Infinity, repeatDelay: 2.2, delay: 1 },
       }}
     >
-      <GiftSprite crop="cream-closed" />
+      <GiftSprite crop="red-closed" />
     </motion.div>
   )
 }
