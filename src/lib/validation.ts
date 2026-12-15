@@ -15,7 +15,7 @@ export function normalizeName(name: string): string {
  * Compare deux prénoms sans tenir compte de la casse
  * ("Lucas" = "lucas"), mais en distinguant les accents ("Léa" ≠ "Lea").
  */
-export function isSameName(a: string, b: string): boolean {
+function isSameName(a: string, b: string): boolean {
   return normalizeName(a).localeCompare(normalizeName(b), 'fr', { sensitivity: 'accent' }) === 0
 }
 

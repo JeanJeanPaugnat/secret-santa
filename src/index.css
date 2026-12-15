@@ -10,17 +10,8 @@
   --color-snow: #f6f8fc;
   --color-frost: #c9dcf2;
 
-  --color-santa-400: #ff5a5f;
-  --color-santa-500: #8D1F20;
-  --color-santa-600: #C52F2A;
-
-  --color-pine-400: #3ec28f;
-  --color-pine-500: #2a9d6f;
-  --color-pine-600: #1f7a56;
-
   --color-gold-300: #ffe08a;
   --color-gold-400: #ffd166;
-  --color-gold-500: #f4b942;
 
   /* Accueil (maquette Figma) */
   --color-berry-700: #731214;
@@ -45,12 +36,7 @@
 
   /* Typographie */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Fredoka Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-gummy: 'Sour Gummy Variable', 'Fredoka Variable', ui-sans-serif, system-ui, sans-serif;
-
-  /* Rayons & ombres */
-  --radius-card: 1.5rem;
-  --shadow-glow: 0 0 40px -8px rgb(255 209 102 / 0.55);
+  --font-gummy: 'Sour Gummy Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Styles de base — mobile first */

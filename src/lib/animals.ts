@@ -15,8 +15,6 @@ export const ANIMALS = [
   { name: 'écureuil', col: 2, row: 1, width: 1.08, offset: 0.12, bg: 'bg-avatar-pine' },
 ] as const
 
-export type Animal = (typeof ANIMALS)[number]
-
 /** Animal le moins utilisé (le premier en cas d'égalité) : on varie au maximum les avatars. */
 export function pickAnimal(participants: Participant[]): number {
   const counts = ANIMALS.map(() => 0)

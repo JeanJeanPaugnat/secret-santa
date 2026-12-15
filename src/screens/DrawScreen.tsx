@@ -138,7 +138,6 @@ export function DrawScreen({
         open={dialog === 'recap-warning'}
         title="Êtes-vous sûr ?"
         confirmLabel="Oui, tout afficher"
-        tone="danger"
         onCancel={closeDialog}
         onConfirm={() => setDialog('recap')}
       >
@@ -150,7 +149,6 @@ export function DrawScreen({
         open={dialog === 'redraw'}
         title="Refaire le tirage ?"
         confirmLabel="Nouveau tirage"
-        tone="danger"
         onCancel={closeDialog}
         onConfirm={() => {
           closeDialog()
@@ -164,7 +162,6 @@ export function DrawScreen({
         open={dialog === 'edit'}
         title="Modifier les joueurs ?"
         confirmLabel="Modifier la liste"
-        tone="danger"
         onCancel={closeDialog}
         onConfirm={() => {
           closeDialog()

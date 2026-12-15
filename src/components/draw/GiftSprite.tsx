@@ -11,7 +11,7 @@ const CROPS = {
   'red-open': { sheet: redSheet, aspect: '595 / 498', size: '196.26% 175.91%', position: '88.6% 54.7%' },
 } as const
 
-export type GiftCrop = keyof typeof CROPS
+type GiftCrop = keyof typeof CROPS
 
 interface GiftSpriteProps {
   crop: GiftCrop

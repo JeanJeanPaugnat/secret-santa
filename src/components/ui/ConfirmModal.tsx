@@ -8,7 +8,6 @@ interface ConfirmModalProps {
   children: ReactNode
   confirmLabel: string
   cancelLabel?: string
-  tone?: 'primary' | 'danger'
   onConfirm: () => void
   onCancel: () => void
 }
@@ -23,7 +22,6 @@ export function ConfirmModal({
   children,
   confirmLabel,
   cancelLabel = 'Annuler',
-  tone = 'primary',
   onConfirm,
   onCancel,
 }: ConfirmModalProps) {
@@ -32,7 +30,7 @@ export function ConfirmModal({
       <div className="font-gummy text-xl text-ink-soft">{children}</div>
       {/* Action principale en premier, « Annuler » en simple texte juste dessous. */}
       <div className="mt-[41px] flex flex-col gap-2.5">
-        <ChunkyButton tone={tone === 'danger' ? 'cherry' : 'leaf'} size="form" onClick={onConfirm} className="mx-[3px]">
+        <ChunkyButton tone="cherry" size="form" onClick={onConfirm} className="mx-[3px]">
           {confirmLabel}
         </ChunkyButton>
         <button
