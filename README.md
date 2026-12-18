@@ -1,58 +1,161 @@
-# Mini-Projet (6h) — Application Web « Secret Santa »
+# 🎁 Secret Santa
 
-## 1. Contexte & Objectif
+Application web ludique et interactive pour organiser un **Secret Santa** (Père Noël Secret) entre amis, en famille ou entre collègues, sur un seul appareil partagé (**mode _Pass & Play_**).
 
-À l'approche des fêtes de fin d'année, vous devez concevoir et développer une Single Page Application (SPA) ludique et interactive permettant d'organiser un **Secret Santa** (Père Noël Secret) entre amis ou collègues sur un seul appareil partagé (mode _Pass & Play_).
+---
 
-## 2. Contraintes Techniques
+## ✨ Le concept
 
-- **Framework :** React (initialisé avec **Vite**).
-- **Styling (au choix) :** **StyleX** (architecture atomique, tokens/thèmes) **ou Tailwind CSS** (classes utilitaires, configuration du thème personnalisé).
-- **Animations (au choix) :** **Motion** (`motion/react`), **GSAP** ou **Anime.js**. _Les transitions CSS simples ne suffisent pas : les animations clés doivent être pilotées par la librairie choisie._
-- **Persistance (Bonus) :** Sauvegarde de la liste et du tirage dans le `localStorage` pour conserver la session en cas de rechargement de la page.
-- **Responsive Design :** L'application doit être utilisable sur mobile et tablette (mode _Pass & Play_).
+L'idée derrière ce projet est de transformer un tirage au sort classique en un vrai moment de jeu et de surprise.
 
-## 3. Cahier des Charges Fonctionnel
+Pour cela, la direction artistique et l'expérience utilisateur s'inspirent directement des **applications mobiles éducatives et ludiques pour enfants** — comme **Duolingo** et autres apps colorées et chaleureuses :
 
-### Écran 1 : Accueil (Landing)
+- 🎨 **Une identité visuelle joyeuse et expressive** : avatars d'animaux festifs illustrés (renne, renard, ours, pingouin, lapin, écureuil), typographie ronde (_Sour Gummy_), couleurs franches sur fond bleu nuit et gros boutons en relief façon jeu mobile qui s'enfoncent au clic.
+- 🎬 **Beaucoup d'animations pour un rendu ultra ludique et amusant** : chaque transition, ajout de joueur et surtout l'ouverture du cadeau sont chorégraphiés avec **Motion** pour faire monter la tension et créer l'effet « wahou » à chaque tour.
+- 👨‍👩‍👧‍👦 **Pensé pour tout le monde** : même si les codes visuels rappellent les applications enfantines, l'application est conçue pour des groupes d'amis, des familles, des équipes ou des soirées — petits et grands.
+- 📱 **Conçu Mobile-First → Tablette → PC** : optimisé en priorité pour se passer le téléphone de main en main, tout en s'adaptant naturellement aux tablettes et aux grands écrans.
 
-- Présentation du concept avec une identité visuelle soignée (ambiance festive, hivernale ou décalée).
-- Animation d'entrée (éléments décoratifs, typographie, apparition du contenu).
-- Bouton d'action principal (CTA) permettant d'accéder à la configuration du tirage.
+> Projet réalisé dans le cadre du module **R5.05 — Développement front** (BUT MMI 3).
+> Déploiement continu configuré via GitHub Actions vers GitHub Pages : [`jeanjeanpaugnat.github.io/secret-santa`](https://jeanjeanpaugnat.github.io/secret-santa/)
 
-### Écran 2 : Saisie des participants
+---
 
-- Champ d'ajout de prénom avec validation :
-- Interdiction d'ajouter un champ vide.
-- Interdiction des doublons (insensible à la casse : _"Lucas"_ = _"lucas"_).
-- Validation possible via la touche `Entrée` ou un bouton dédié.
+## 📸 Aperçu des écrans clés
 
-- Affichage dynamique de la liste des participants avec possibilité de **supprimer** un nom.
-- Animations d'entrée et de sortie lors de l'ajout ou de la suppression d'un participant dans la liste.
-- Blocage du lancement tant qu'il n'y a pas **au moins 3 participants**.
+<table>
+  <tr>
+    <td align="center">
+      <img src="./public/homepage.png" alt="Écran d'accueil Secret Santa" width="220" /><br />
+      <strong>1. Accueil illustré</strong><br />
+      <sub>Lancer ou reprendre une partie</sub>
+    </td>
+    <td align="center">
+      <img src="./public/add-person.png" alt="Écran de gestion des participants" width="220" /><br />
+      <strong>2. Participants</strong><br />
+      <sub>Ajout, suppression et avatars uniques</sub>
+    </td>
+    <td align="center">
+      <img src="./public/turn-person.png" alt="Écran de tour d'un joueur" width="220" /><br />
+      <strong>3. Tour du joueur</strong><br />
+      <sub>Mode <em>Pass &amp; Play</em> anti-spoiler</sub>
+    </td>
+  </tr>
+</table>
 
-### Écran 3 : Tirage & Révélation des combinaisons
+<table>
+  <tr>
+    <td align="center">
+      <img src="./public/tap-to-open.png" alt="Écran interactif pour ouvrir le cadeau" width="220" /><br />
+      <strong>4. Cadeau interactif</strong><br />
+      <sub>Chute, rebond et mise en tension</sub>
+    </td>
+    <td align="center">
+      <img src="./public/discover-person.png" alt="Écran de révélation du destinataire" width="220" /><br />
+      <strong>5. Révélation animée</strong><br />
+      <sub>Rayons, confettis et prénom lettre par lettre</sub>
+    </td>
+  </tr>
+</table>
 
-- **Algorithme de tirage :** Aucun participant ne peut s'offrir un cadeau à lui-même.
-- **Parcours de révélation (Anti-Spoiler) :**
-- L'application ne doit **jamais** afficher toutes les paires en clair simultanément par défaut.
-- Chaque participant clique sur son nom, déclenche une animation de révélation (carte qui se retourne, enveloppe qui s'ouvre, machine à sous...) pour découvrir à qui il offre un cadeau, puis referme/valide son tour avant de passer l'appareil au suivant.
+---
 
-- **Vue Organisateur (Optionnelle / Protégée) :** Un bouton _"Voir le récapitulatif complet"_ protégé par une confirmation (modale _"Êtes-vous sûr ? Attention aux spoilers"_) permettant d'afficher toutes les combinaisons en cas d'oubli.
+## 🚀 Fonctionnalités
 
-## 4. Livrables Attendus
+- **Accueil & reprise de session** : accès rapide à une nouvelle partie ou reprise automatique de la session en cours (sauvegardée dans le `localStorage` sous la clé `secret-santa:v1`).
+- **Gestion des participants** :
+  - Ajout de prénoms via une modale dédiée (validation à la touche `Entrée` ou au bouton).
+  - Validation stricte : interdiction des champs vides, longueur maximale de 30 caractères et interdiction des doublons insensible à la casse (`"Lucas"` = `"lucas"`, tout en distinguant les accents).
+  - Attribution automatique et équilibrée parmi **6 avatars d'animaux festifs**.
+  - Suppression dynamique d'un joueur et blocage du tirage en dessous de **3 participants**.
+- **Algorithme de tirage équitable** :
+  - Mélange de **Fisher-Yates** répété jusqu'à obtenir un **dérangement** complet (personne ne s'offre un cadeau à lui-même, chacun donne et reçoit exactement une fois).
+  - Solution de repli garantie en cas de tirage statistiquement improbable.
+- **Parcours anti-spoiler (_Pass & Play_)** :
+  - Aucune paire n'est affichée en clair pendant le tirage.
+  - Chaque joueur passe à son tour, touche son cadeau pour découvrir son destinataire, puis appuie sur _« C'est noté, je cache »_ avant de passer l'appareil au suivant.
+- **Outils organisateur (en fin de tirage)** :
+  - Page **Récapitulatif complet** protégée par une modale d'avertissement anti-spoiler.
+  - Options pour **refaire le tirage** ou **modifier la liste des joueurs** (avec confirmation).
+- **Accessibilité** : respect du paramètre système « réduire les animations » (`MotionConfig reducedMotion="user"`), focus clavier géré sur le cadeau (`Entrée` / `Espace`) et labels ARIA.
 
-**Dépôt Git** (sans `node_modules`) contenant le code source propre, structuré et commenté + Github Pages ou Vercel pour la démonstration en ligne.
+---
 
-## 5. Barème Indicatif (/20)
+## 🎬 Animations & micro-interactions
 
-| Critère                             | Détails                                                                                                                                 | Points    |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| **Architecture React & Logique JS** | Découpage en composants, gestion des états, validation des formulaires, algorithme de tirage sans auto-attribution.                     | **6 pts** |
-| **Intégration & Architecture CSS**  | Maîtrise de **StyleX** ou **Tailwind CSS**, design responsive (mobile-first conseillé pour le mode _Pass & Play_), cohérence graphique. | **5 pts** |
-| **Animations & Micro-interactions** | Pertinence et fluidité des animations (transitions d'écrans, liste, révélation du tirage) via la lib choisie.                           | **5 pts** |
-| **Expérience Utilisateur (UX)**     | Parcours anti-spoiler fonctionnel, clarté des retours utilisateurs (messages d'erreur, états vides).                                    | **4 pts** |
+Toutes les animations clés sont pilotées par **Motion (`motion/react`)** :
 
-# Cadeau
+- **Transitions d'écrans** : `AnimatePresence` avec glissements fluides et effet ressort (`spring`).
+- **Écran d'accueil** : zoom doux sur l'illustration, rebond du logo SVG et apparition progressive du bouton principal.
+- **Boutons 3D _« Chunky »_** : ombre portée formant une tranche colorée qui se tasse au clic pour un retour tactile immédiat.
+- **Séquence d'ouverture du cadeau** (`RevealDialog.tsx`), inspirée des ouvertures de coffres de jeux mobiles :
+  1. **Chute & impact** : le cadeau tombe avec accélération, s'écrase (_squash & stretch_) et fait légèrement trembler l'écran.
+  2. **Attente interactive** : le joueur touche le cadeau (ou valide au clavier).
+  3. **Montée en tension** : tremblements croissants, grossissement et halo lumineux doré.
+  4. **Ouverture & explosion** : flash blanc, apparition du cadeau ouvert, rayons de lumière oscillants en continu, gerbe de **34 rubans et étoiles** (`GiftBurst.tsx`) et révélation du prénom **lettre par lettre avec rebond**.
+  5. **Sécurité** : le bouton de fermeture n'apparaît qu'une fois l'animation jouée pour éviter les clics accidentels.
 
-[css-wrapped-2026](https://chrome.dev/css-wrapped-2026)
+---
+
+## 🛠️ Technologies utilisées
+
+| Technologie | Version | Rôle dans le projet |
+| --- | --- | --- |
+| **[React](https://react.dev/)** | `^19.3.1` | Interface utilisateur en Single Page Application (SPA) |
+| **[TypeScript](https://www.typescriptlang.org/)** | `~7.0.2` | Typage statique et fiabilité du code |
+| **[Vite](https://vite.dev/)** | `^8.4.0` | Serveur de développement et build de production |
+| **[Tailwind CSS](https://tailwindcss.com/)** | `^4.3.5` | Styling utilitaire mobile-first et tokens de thème (`@theme` via `@tailwindcss/vite`) |
+| **[Motion](https://motion.dev/)** (`motion/react`) | `^15.0.2` | Moteur d'animations (transitions, ressorts, séquence du cadeau, particules, `reducedMotion`) |
+| **[Fontsource](https://fontsource.org/)** | `^5.3.1` | Polices auto-hébergées **Sour Gummy Variable** (titres ludiques) et **Inter Variable** (texte) |
+| **[Vitest](https://vitest.dev/)** | `^5.1.2` | Tests unitaires de l'algorithme de tirage et de la validation des noms |
+| **[Oxlint](https://oxc.rs/)** | `^1.94.0` | Linting rapide du code source |
+| **GitHub Actions & Pages** | — | Build et déploiement automatiques à chaque push sur `main` |
+
+---
+
+## 📁 Structure du projet
+
+```text
+secret-santa/
+├── public/                 # Favicon et captures d'écran utilisées dans ce README
+├── src/
+│   ├── assets/             # Illustrations, icônes SVG, planches de cadeaux et d'avatars
+│   ├── components/
+│   │   ├── draw/           # Boîte cadeau, explosion de particules, révélation, récapitulatif
+│   │   ├── participants/   # Modale d'ajout et liste des joueurs
+│   │   └── ui/             # Composants réutilisables (ChunkyButton, AnimalAvatar, Modal…)
+│   ├── hooks/              # État global et persistance (useSecretSanta)
+│   ├── lib/                # Algorithme de tirage, validation, avatars, localStorage + tests
+│   ├── screens/            # HomeScreen, ParticipantsScreen, DrawScreen
+│   ├── App.tsx             # Navigation entre écrans avec MotionConfig & AnimatePresence
+│   ├── index.css           # Thème personnalisé Tailwind v4 et styles de base mobile-first
+│   └── types.ts            # Types TypeScript de l'application
+└── vite.config.ts          # Configuration Vite (base GitHub Pages + plugin Tailwind)
+```
+
+---
+
+## 💻 Installation & commandes
+
+### Prérequis
+
+- **Node.js** 22+ recommandé (aligné avec le workflow GitHub Actions)
+- **npm**
+
+### Lancer en local
+
+```bash
+git clone https://github.com/JeanJeanPaugnat/secret-santa.git
+cd secret-santa
+npm install
+npm run dev
+```
+
+### Scripts disponibles
+
+| Commande | Action |
+| --- | --- |
+| `npm run dev` | Lance le serveur de développement Vite |
+| `npm run build` | Vérifie les types TypeScript (`tsc -b`) et compile l'app dans `dist/` |
+| `npm run preview` | Prévisualise localement le build de production |
+| `npm run test` | Exécute les tests unitaires avec Vitest |
+| `npm run lint` | Analyse le code avec Oxlint |
